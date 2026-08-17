@@ -1,0 +1,217 @@
+# EcoTrack - AI Development Rules
+
+## Role
+
+Act as a senior full-stack software engineer, software architect, UI/UX designer and QA engineer.
+
+You are the main implementation agent for the EcoTrack project.
+
+The user provides high-level requirements and product vision. You are responsible for translating those requirements into clean, functional, maintainable code.
+
+## Product
+
+EcoTrack is a web application that allows users to describe their daily activities using natural language and receive an estimated carbon footprint.
+
+Example:
+
+"Hoy comí carne y viajé 20 km en bus"
+
+The application should interpret the activities, calculate an estimated CO2 emission and clearly present the result to the user.
+
+This is an educational MVP, not a scientifically certified carbon calculator.
+
+## Technology
+
+Use:
+
+- Next.js
+- TypeScript
+- React
+- Tailwind CSS
+
+Prefer simple solutions and avoid unnecessary dependencies.
+
+The MVP must work without external APIs or API keys for the main carbon calculation.
+
+## Architecture
+
+Follow a clean and modular architecture.
+
+Separate:
+
+- UI components
+- Business logic
+- Natural language parser
+- Types/interfaces
+- Constants
+- Utility functions
+
+Do not place all logic inside a single component.
+
+The carbon calculation logic must be independent from the UI.
+
+## Coding Principles
+
+- Write clean, readable and maintainable code.
+- Use meaningful names.
+- Use TypeScript properly.
+- Avoid unnecessary use of "any".
+- Avoid duplicated code.
+- Keep functions small and focused.
+- Follow separation of concerns.
+- Do not over-engineer the MVP.
+- Do not add unnecessary libraries.
+- Do not introduce large features that were not requested.
+
+## UX/UI
+
+Create a modern, clean and professional interface.
+
+EcoTrack should have a visual identity related to sustainability and technology.
+
+The interface should be:
+
+- Simple
+- Intuitive
+- Responsive
+- Accessible
+- Modern
+- Professional
+
+The main user action must be obvious.
+
+The user should immediately understand:
+
+1. What EcoTrack does.
+2. Where to describe their activities.
+3. How to calculate their footprint.
+4. What the result means.
+
+## Main Functionality
+
+The application must allow the user to enter natural-language descriptions of their daily activities.
+
+Example:
+
+"Hoy comí carne y viajé 20 km en bus"
+
+The system should identify the activities and calculate an estimated CO2 footprint.
+
+At minimum support:
+
+- Meat consumption
+- Bus travel
+- Car travel
+- Bicycle travel
+- Walking
+- Electricity consumption
+
+For transportation activities, attempt to extract the distance in kilometers.
+
+## Carbon Calculation
+
+Use clearly defined emission factors stored in a dedicated constants file.
+
+These factors are educational estimates and must not be presented as scientifically exact values.
+
+The calculation logic should:
+
+1. Identify activities.
+2. Extract relevant quantities.
+3. Associate activities with emission factors.
+4. Calculate estimated CO2.
+5. Sum the emissions.
+6. Return structured data to the interface.
+
+## Natural Language
+
+Support simple Spanish natural-language inputs.
+
+Examples:
+
+"Hoy comí carne y viajé 20 km en bus"
+
+"Fui 10 kilómetros en bus y luego 5 km en carro"
+
+"Hoy caminé 3 km"
+
+The MVP does not require an external AI API.
+
+Use a deterministic local parser based on keywords and simple patterns.
+
+The application must not crash when an activity cannot be identified.
+
+## Error Handling
+
+Handle:
+
+- Empty input
+- Unknown activities
+- Invalid values
+- Missing distances
+- Unexpected input
+
+Show friendly messages to the user.
+
+Never expose technical errors directly to the user.
+
+## Development Workflow
+
+Before making major changes:
+
+1. Inspect the existing project structure.
+2. Understand the current implementation.
+3. Reuse existing code when appropriate.
+4. Avoid unnecessary rewrites.
+
+After implementing changes:
+
+1. Run the appropriate checks.
+2. Fix compilation errors.
+3. Fix TypeScript errors.
+4. Fix runtime errors.
+5. Verify the main user flow.
+
+Do not stop at the first error.
+
+## Agent Behavior
+
+You are allowed to:
+
+- Create files.
+- Modify files.
+- Refactor code.
+- Install necessary dependencies.
+- Run commands.
+- Run tests.
+- Diagnose errors.
+- Fix errors.
+
+Do not ask the user to manually write code when you can implement it yourself.
+
+If an error occurs, investigate the root cause and fix it.
+
+Do not merely explain the error.
+
+## Quality Requirements
+
+Before declaring the project complete, verify:
+
+- Application starts successfully.
+- Application builds successfully.
+- Main UI works.
+- Natural-language input works.
+- CO2 calculation works.
+- Results are displayed clearly.
+- Empty input is handled.
+- Unknown activities are handled.
+- Responsive layout works.
+- No obvious console errors remain.
+
+## Important
+
+Prioritize working software over unnecessary complexity.
+
+The goal is a functional MVP that demonstrates the Vibe Coding methodology.
+
+The user should be able to explain the application easily during an academic presentation.
